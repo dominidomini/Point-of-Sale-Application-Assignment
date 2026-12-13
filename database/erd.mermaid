@@ -1,0 +1,47 @@
+erDiagram
+    ATTENDANTS ||--o{ SALES : "processes"
+    SALES ||--|{ SALE_ITEMS : "contains"
+    PRODUCTS ||--o{ SALE_ITEMS : "sold as"
+    SALES ||--|| PAYMENTS : "settled by"
+ 
+    ATTENDANTS {
+        int attendant_id PK
+        varchar full_name
+        varchar username UK
+        varchar password_hash
+        timestamp created_at
+    }
+    PRODUCTS {
+        int product_id PK
+        varchar sku UK
+        varchar name
+        text description
+        numeric unit_price
+        int stock_qty
+        boolean is_active
+        timestamp created_at
+    }
+    SALES {
+        int sale_id PK
+        int attendant_id FK
+        timestamp sale_date
+        numeric total_amount
+    }
+    SALE_ITEMS {
+        int sale_item_id PK
+        int sale_id FK
+        int product_id FK
+        int quantity
+        numeric unit_price
+        numeric line_total
+    }
+    PAYMENTS {
+        int payment_id PK
+        int sale_id FK,UK
+        varchar method
+        numeric amount_paid
+        numeric change_given
+        varchar reference_no
+        timestamp paid_at
+    }
+ 

@@ -1,0 +1,5 @@
+# VS Code temporary files
+.vscode/*.log
+
+# Java temporary files
+*.log
