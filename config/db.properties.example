@@ -1,0 +1,5 @@
+# Copy this file to db.properties and fill in your own values.
+# db.properties is listed in .gitignore, so your password is never pushed to GitHub.
+db.url=jdbc:postgresql://localhost:5432/pos_db
+db.user=postgres
+db.password=YOUR_PASSWORD_HERE

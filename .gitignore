@@ -1,5 +1,10 @@
-# VS Code temporary files
-.vscode/*.log
+# Local secrets: never commit your real database password
+config/db.properties
 
-# Java temporary files
-*.log
+# Build output
+bin/
+*.class
+
+# OS files
+.DS_Store
+Thumbs.db
